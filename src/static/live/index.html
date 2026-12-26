@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/static/live/">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080812">
+<title>Open Decks • Basement Radio</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="stage.od" as="fetch" crossorigin>
+<link rel="modulepreload" href="app.js">
+<link rel="modulepreload" href="chunk-4NGPQSMD.js">
+<link rel="modulepreload" href="chunk-3TU27OZV.js">
+<style>
+:root{color-scheme:dark;--ink:#f4f5ff;--muted:#b5b6cd;--acid:#dfff69;--edge:#ffffff20;--safe:max(20px,env(safe-area-inset-right));--top:calc(16px + env(safe-area-inset-top));--mono:11px ui-monospace,"SFMono-Regular",Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#080812;color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;overflow:hidden}
+canvas,#loading{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+canvas{cursor:grab}
+canvas:active{cursor:grabbing}
+button,input,select{font:inherit;color:inherit;cursor:pointer;accent-color:var(--acid);-webkit-tap-highlight-color:transparent}
+button,select,input[type=text]{min-height:46px;border-radius:12px;background:#ffffff0b;border:1px solid var(--edge);padding:10px 14px}
+button{display:flex;gap:9px;align-items:center;justify-content:center;font-weight:600;touch-action:manipulation}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #75eaff;outline-offset:3px}
+svg{fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px;flex:none}
+#toggle{position:fixed;right:var(--safe);top:var(--top);width:48px;height:48px;gap:0;padding:0;border:1px solid #f3f6ff65;background:#0a0915e8;border-radius:50%;z-index:3;box-shadow:inset 0 0 12px #8b84f224,0 2px 20px #0004}
+#toggle svg{width:23px;height:23px;stroke-width:1.8}
+#toggle[aria-expanded=false] .close,#toggle[aria-expanded=true] .open{display:none}
+#cameraOff,#perf{position:fixed;left:max(16px,env(safe-area-inset-left));background:#0a0915e8}
+#cameraOff{top:var(--top);border:1px solid #ff6999;color:#ffd1df;border-radius:26px;font-size:14px}
+#cameraOff:before{content:"";width:8px;height:8px;background:#ff4785;border-radius:50%}
+#perf{bottom:calc(12px + env(safe-area-inset-bottom));padding:8px 11px;color:var(--acid);font:var(--mono);white-space:pre;line-height:1.6;pointer-events:none;border-radius:10px;font-variant-numeric:tabular-nums}
+#cover,#done,#visit{position:fixed;font-size:14px}
+#cover{inset:0;width:100%;height:100%;padding:0;border:0;border-radius:0;background:none}
+#cover span,#done,#visit{position:fixed;bottom:14px;min-height:44px;padding:10px 16px;border:1px solid #f3f6ff65;border-radius:24px;background:#0a0915e8;font-weight:600}
+#cover span,#done{left:14px}
+#visit{right:14px;color:inherit;text-decoration:none}
+#cover:focus-visible{outline-offset:-4px}
+[data-embed] #perf{bottom:70px}
+#loading{display:grid;place-content:center;justify-items:center;gap:18px;background:radial-gradient(circle at 50% 50%,#251c46,#090813 55%);font:var(--mono);letter-spacing:.28em}
+#loading:before{content:"";width:60px;height:60px;border-radius:50%;border:1px solid #87e8ff73;border-top-color:var(--acid);box-shadow:0 0 30px #7c6aff44,inset 0 0 22px #7b61ec61;animation:spin 1.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#loading:before{animation:none}}
+aside{position:fixed;overflow:auto;overscroll-behavior:contain;top:0;right:0;bottom:0;width:min(100%,420px);padding:var(--top) var(--safe) calc(24px + env(safe-area-inset-bottom)) 22px;background:linear-gradient(155deg,#1b1932f8,#0b0b16fc 57%);border-left:1px solid var(--edge);box-shadow:-28px 0 96px #0006;scrollbar-width:thin}
+header{height:48px;display:flex;align-items:center;gap:12px;padding-right:52px}
+header svg{color:#aff7ed;width:39px;height:39px;stroke-width:1.25}
+h1{font:italic 900 24px/.98 Arial,sans-serif;letter-spacing:-1.35px;margin:0}
+small{display:block;color:var(--muted);font:10px ui-monospace,Menlo,monospace;letter-spacing:.21em;margin-top:5px}
+nav{display:flex;margin:22px 0 20px;border-bottom:1px solid var(--edge)}
+nav button{flex:1;border-radius:0;border:0;border-bottom:2px solid transparent;background:none;padding:9px 0;color:var(--muted);font-size:14px}
+nav [aria-selected=true]{border-color:var(--acid);color:var(--acid)}
+h2{font:var(--mono);text-transform:uppercase;letter-spacing:.14em;margin:24px 0 12px;color:#b2b6d6}
+h2:first-child{margin-top:0}
+p{font-size:14px;line-height:1.5;color:var(--muted);margin:10px 0 16px}
+.row,label{display:flex;align-items:center;gap:10px;margin:10px 0}
+.row>*{flex:1;min-width:0}
+label{justify-content:space-between;min-height:40px}
+#status{overflow-wrap:anywhere;color:var(--ink);font-weight:600;margin:6px 0 12px}
+.meter{height:5px;background:#ffffff14;margin-bottom:16px;mask:repeating-linear-gradient(90deg,#000 0 4px,transparent 4px 6px)}
+#bars{height:100%;transform:scaleX(0);background:linear-gradient(90deg,#62ffde,#eaff60 70%,#ff4386);transform-origin:left}
+input[type=range]{width:50%;min-height:34px;margin:0}
+input[type=checkbox]{width:21px;height:21px;flex-shrink:0}
+input[type=text]{background:#05051066;cursor:text;font-size:16px;width:100%}
+section>button,#seek{width:100%}
+#open{flex:0 0 52px}
+.primary{background:var(--acid);color:#111213;min-height:52px;font-weight:700}
+.primary span{margin-left:auto;font:var(--mono);letter-spacing:.1em}
+details{border-top:1px solid var(--edge);margin-top:20px;padding:8px 0}
+summary{cursor:pointer;min-height:44px;padding:11px 0;color:#dedff0;font-size:14px}
+details p{font-size:13px}
+@media(hover:hover){button:hover{background:#ffffff1a}.primary:hover{background:#eeffab}}
+@media(max-height:520px){aside{padding-top:12px}nav{margin:8px 0 14px}}
+@media(max-width:480px){aside{width:100%;background:linear-gradient(155deg,#1b1932,#0b0b16 57%);padding-left:20px;border:0}}
+@media(max-width:350px){aside{padding-left:14px;padding-right:14px}h1{font-size:21px}button{padding:9px;font-size:14px}}
+[hidden],#file{display:none!important}
+</style>
+</head>
+<body>
+<canvas aria-label="Open Decks animated audio visualizer"></canvas>
+<button hidden id="cover"><span>Tap to interact</span></button>
+<button hidden id="done">Done</button>
+<a hidden id="visit" href="/live" target="_blank" rel="noopener">Open full page</a>
+<div id="loading" role="status">OPEN DECKS</div>
+<output hidden id="perf" aria-live="off"></output>
+<button hidden id="cameraOff">Turn camera off</button>
+<button id="toggle" aria-label="Audio and visuals" aria-controls="menu" aria-expanded="false">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path class="open" d="M3 7h18M3 12h18M3 17h18"/><path class="close" d="m5 5 14 14M5 19 19 5"/></svg>
+</button>
+<aside id="menu" aria-label="Audio and visuals" hidden>
+<header>
+<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/><ellipse cx="20" cy="20" rx="17" ry="6" transform="rotate(-34 20 20)"/><circle cx="20" cy="20" r="11"/><circle cx="20" cy="20" r="2" fill="currentColor"/></svg>
+<div><h1>OPEN DECKS</h1><small>BASEMENT RADIO</small></div>
+</header>
+<nav role="tablist" aria-label="Controls">
+<button role="tab" id="soundTab" aria-controls="sound" aria-selected="true">Sound</button>
+<button role="tab" id="faceTab" aria-controls="face" aria-selected="false" tabindex="-1">Camera</button>
+<button role="tab" id="visualsTab" aria-controls="visuals" aria-selected="false" tabindex="-1">Visuals</button>
+</nav>
+<section role="tabpanel" id="sound" aria-labelledby="soundTab">
+<p id="status" role="status">Silent preview</p>
+<div class="meter"><div id="bars"></div></div>
+<input hidden type="range" id="seek" aria-label="Playback position" min="0" max="1000" value="0">
+<div class="row"><button id="pause">Pause</button><button id="stop">Stop</button></div>
+<label>Volume<input type="range" id="vol" max="100" value="80"></label>
+<h2>Audio source</h2>
+<button id="radio" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6m4-9v12m4-15v18m4-14v10m4-8v6"/></svg>n10.as <span>LIVE RADIO</span></button>
+<div class="row">
+<button id="pick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 3h10v10H3z"/></svg>Local file</button>
+<button id="demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 4 13 8-13 8Z"/></svg>Demo beat</button>
+</div>
+<input type="file" id="file" accept="audio/*,video/mp4,video/webm,.flac,.m4a,.ogg,.wav">
+<details>
+<summary>YouTube and tab audio</summary>
+<form id="yt" class="row"><input type="text" id="url" aria-label="YouTube URL or track search" placeholder="YouTube link or search" required><button id="open" aria-label="Open YouTube">↗</button></form>
+<p>Tab audio requires desktop Chrome or Edge. Play a track in another tab, then connect it here and enable tab audio. Use that tab for playback and volume.</p>
+<button id="share">Connect tab audio</button>
+<p>Only audio levels are used. Nothing is recorded or uploaded.</p>
+</details>
+</section>
+<section role="tabpanel" id="face" aria-labelledby="faceTab" hidden>
+<h2>Be the DJ</h2>
+<p>Move your head to steer the mask. Turn off the mesh to project live video onto the visor.</p>
+<label>3D face mesh<input id="meshMode" type="checkbox" checked></label>
+<label id="paintControl">Paint colour<input id="paintAmount" type="range" min="0" max="100" value="75"></label>
+<button class="primary" id="webcam" disabled>Use my camera</button>
+<p id="cameraNote" role="status">Center your face. Mesh mode downloads a face tracker. Slide paint to zero for neon lines only.</p>
+<p>Video stays on this device. No microphone or recording.</p>
+</section>
+<section role="tabpanel" id="visuals" aria-labelledby="visualsTab" hidden>
+<h2>Stage</h2>
+<label>Sensitivity<input type="range" id="gain" min="20" max="220" value="100"></label>
+<label>Effects<input type="range" id="fx" min="0" max="150" value="85"></label>
+<label>Camera drift<input type="range" id="drift" min="0" max="100" value="58"></label>
+<p>Drag to orbit. Pinch or scroll to zoom. Double-tap to reset.</p>
+<label>Reduced motion<input type="checkbox" id="reduce"></label>
+<p>Freezes the animated stage and bright pulses. You can still move the camera.</p>
+<h2>Performance</h2>
+<label>Rendering<select id="quality"><option value="auto">Automatic</option><option value="detail">Fine detail</option><option value="battery">Battery · 30 fps</option></select></label>
+<label>Frame monitor<input type="checkbox" id="monitor"></label>
+<button id="full">Fullscreen</button>
+</section>
+</aside>
+<script type="module" src="app.js"></script>
+</body></html>

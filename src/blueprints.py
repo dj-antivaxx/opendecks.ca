@@ -309,6 +309,11 @@ def terms():
     )
 
 
+@home.route('/live', methods=['GET'])
+def live():
+    return send_from_directory(os.path.join(current_app.static_folder, 'live'), 'index.html')
+
+
 def _write_meta(post=None):
     if post:
         return page_meta(
@@ -540,6 +545,7 @@ def sitemap():
     ]
     for loc, day in entries:
         parts.append(_sitemap_url(loc, day))
+    parts.append(_sitemap_url(site + '/live', ''))
     parts.append(_sitemap_url(site + '/terms', ''))
     parts.append('</urlset>')
     return Response('\n'.join(parts) + '\n', mimetype='application/xml')
